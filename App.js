@@ -1,0 +1,32 @@
+import { Ionicons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
+
+import HomeScreen from './screens/HomeScreen';
+import ListScreen from './screens/ListScreen';
+
+const Tab = createBottomTabNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          headerTitleAlign: 'center',
+          tabBarIcon: ({ focused, color, size }) => {
+            const icons = {
+              Home: focused ? 'home' : 'home-outline',
+              List: focused ? 'list' : 'list-outline',
+            };
+            return <Ionicons name={icons[route.name]} size={size} color={color} />;
+          },
+          tabBarActiveTintColor: 'tomato',
+          tabBarInactiveTintColor: 'gray',
+        })}
+      >
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="List" component={ListScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
